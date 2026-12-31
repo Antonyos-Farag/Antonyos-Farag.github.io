@@ -778,7 +778,7 @@
           <svg class="buddy-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="3.1" fill="currentColor"/><path d="M9.4 10.2C6.8 7 3.8 5.6 1.2 6.2M14.6 10.2c2.6-3.2 5.6-4.6 8.2-4M8.8 13l-6.4-.8M15.2 13l6.4-.8M9.2 16.6 4 20.8M14.8 16.6l5.2 4.2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
           <span class="buddy-toggle-label">Easter Egg</span>
         </span>
-        <input type="checkbox" id="buddyToggle" aria-label="Easter Egg — show or hide Spider-Man" checked>
+        <input type="checkbox" id="buddyToggle" aria-label="Easter Egg — show or hide Spider-Man">
         <span class="buddy-switch" aria-hidden="true"><span class="buddy-knob"></span></span>
       </label>
       <button class="kbd-btn" id="palBtn" aria-label="Open command palette"><span>Search</span> <kbd>/</kbd></button>
@@ -2607,19 +2607,19 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const pick = arr => arr[(Math.random() * arr.length) | 0];
 
   const ANSWERS = [
-    { q:'الـ CV بتاعك', html:`الـ CV الرسمي اهو، متستعجلش 😎<br><a href="${CV_URL}" target="_blank" rel="noopener">افتح الـ CV 📄</a>` },
+    { q:'الـ CV بتاعك', html:`الـ CV الرسمي اهو، متستعجلش<br><a href="${CV_URL}" target="_blank" rel="noopener">افتح الـ CV</a>` },
     { q:'الشهادات بتاعتك', html:`عندي حبة حلوين.. أبرزهم:<ul>
       <li><b>CyberOps Associate</b> — Cisco · 92/100</li>
       <li><b>Network Security</b> — NTI/ITIDA · 99.5%</li>
       <li><b>ML Specialization + Neural Networks</b> — DeepLearning.AI / Stanford</li>
       <li><b>HCIA-AI V4.0</b> — Huawei ICT Academy</li>
       <li><b>TryHackMe</b> — Top 1% عالميًا (~6,000)</li></ul>
-      والباقي كله في قسم <a href="#certs">Certifications</a> تحت 👇` },
+      والباقي كله في قسم <a href="#certs">Certifications</a> تحت` },
     { q:'شغال على ايه دلوقتي؟', html:`مركز في كذا حاجة:<ul>
       <li>SOC Level 2 + Advanced Endpoint Investigations</li>
       <li>بكمل مسار الـ Deep Learning من DeepLearning.AI</li>
       <li>بطور شغل الـ NMT عربي → English (Transformer vs Mamba)</li>
-      <li>وبدور على internship في Network Security أو ML/AI 👀</li></ul>` },
+      <li>وبدور على internship في Network Security أو ML/AI</li></ul>` },
     { q:'بتعرف تعمل إيه؟', html:`دي الحتة بتاعتي:<ul>
       <li><b>Security:</b> Elastic SIEM · Splunk · Wireshark · Nmap · Snort/Zeek</li>
       <li><b>AI/ML:</b> Python · PyTorch · scikit-learn · pandas</li>
@@ -2629,9 +2629,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       <li>Surge Pricing بـ SVR — R² 0.9724</li>
       <li>Arabic→English NMT — Transformer vs Mamba</li>
       <li>ChessBot — alpha-beta + PVS</li></ul>
-      <a href="#projects">شوفهم كلهم هنا 👇</a>` },
-    { q:'مين أنت؟', html:`أنا أنطونيوس فارغ 👋 — وهنا سبايدرمان البورتفوليو 🕸️ طالب Robotics Software Engineering في Helwan National، تركيزي Network Security (SOC · SIEM · DFIR) و Machine Learning. موجود في الجيزة، ومفتوح لـ internships و junior roles.` },
-    { q:'أوصلك إزاي؟', html:`أسرع طريقة الإيميل:<br><a href="mailto:antonyosfarag6@gmail.com">antonyosfarag6@gmail.com</a><br>أو من قسم <a href="#contact">Contact</a> تحت — كل اللينكات هناك 👇` }
+      <a href="#projects">شوفهم كلهم هنا</a>` },
+    { q:'مين أنت؟', html:`أنا أنطونيوس فارغ — وهنا سبايدرمان البورتفوليو طالب Robotics Software Engineering في Helwan National، تركيزي Network Security (SOC · SIEM · DFIR) و Machine Learning. موجود في الجيزة، ومفتوح لـ internships و junior roles.` },
+    { q:'أوصلك إزاي؟', html:`أسرع طريقة الإيميل:<br><a href="mailto:antonyosfarag6@gmail.com">antonyosfarag6@gmail.com</a><br>أو من قسم <a href="#contact">Contact</a> تحت — كل اللينكات هناك` }
   ];
   ANSWERS.forEach(a => {
     const b = document.createElement('button');
@@ -2641,44 +2641,44 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 
   const POKE_LINES = [
-    'إوعى يا عم إيدك! 😤',
-    'آه تصويطة! 😵 إيدك تقيلة يا وحش',
-    'براحة عليا يا عم، أنا لسه صغنان 🥺',
-    'إيه! بتهزر معايا بالماوس؟ 👀',
-    'خلاص خلاص فهمت.. عايز تسألني؟ دوس على أي سؤال تحت 😎'
+    'إوعى يا عم إيدك!',
+    'آه تصويطة! إيدك تقيلة يا وحش',
+    'براحة عليا يا عم، أنا لسه صغنان',
+    'إيه! بتهزر معايا بالماوس؟',
+    'خلاص خلاص فهمت.. عايز تسألني؟ دوس على أي سؤال تحت'
   ];
   const IDLE_LINES = [
-    'قاعد هنا ومستريح.. 😌',
-    'الـ CV جاهز لو حد سأل 👀',
+    'قاعد هنا ومستريح..',
+    'الـ CV جاهز لو حد سأل',
     'زهقان شوية.. حد يكلمني؟',
-    'المكان هنا هادي.. ومريح أوي 😎',
-    'الدنيا من برّه شكل.. ومن هنا شكل تاني 🕸️'
+    'المكان هنا هادي.. ومريح أوي',
+    'الدنيا من برّه شكل.. ومن هنا شكل تاني'
   ];
   const HANG_LINES = [
-    'الدنيا حلوة من هنا! 😎',
-    'إيه يا باشا، عامل إيه؟ 👋',
+    'الدنيا حلوة من هنا!',
+    'إيه يا باشا، عامل إيه؟',
     'أنا شايف الدنيا بشكل مختلف.',
-    'أهو ده الـ view الصح 😌'
+    'أهو ده الـ view الصح'
   ];
   const ESCAPE_LINES = [
-    'مش هتعرف تمسكني! 🕸️',
-    'سلام يا هندسة! 👋',
-    'أنا أسرع من كده! 💨',
-    'إيييه.. على فين رايح؟ 😏'
+    'مش هتعرف تمسكني!',
+    'سلام يا هندسة!',
+    'أنا أسرع من كده!',
+    'إيييه.. على فين رايح؟'
   ];
   const LAZY_LINES = [
-    'عجبتك الحتة دي ولا إيه؟ 😎',
-    'أنا مرتاح كده، عندك اعتراض؟ 😌',
+    'عجبتك الحتة دي ولا إيه؟',
+    'أنا مرتاح كده، عندك اعتراض؟',
     'قاعد على الحافة وبتفرج على الدنيا..'
   ];
   const DEV_LINES = [
-    'مين اللي كاتب الكود ده؟! 👀',
+    'مين اللي كاتب الكود ده؟!',
     'ده محتاج Refactoring يا هندسة.',
     'Works on my machine!',
     'npm install وبعدين نبقى نشوف.'
   ];
   const INSPECT_LINES = [
-    'أراجع المشروع ده بسرعة 👀',
+    'أراجع المشروع ده بسرعة',
     'الهيكلية نضيفة.. يعجبني.',
     'ثانية واحدة أبص على التفاصيل..'
   ];
@@ -2717,7 +2717,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     qsBox.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     if(open){
-      say('أهلًا بيك! 👋 اسألني أي حاجة من دول، وأنا أجاوبك على طول.', {sticky:true});
+      say('أهلًا بيك! اسألني أي حاجة من دول، وأنا أجاوبك على طول.', {sticky:true});
       draw('wave');
       setTimeout(() => { if(qsOpen) draw(baseFrame()); }, 1100);
     } else {
@@ -3035,7 +3035,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       if(pendingTripAt && now >= pendingTripAt){
         pendingTripAt = 0;
         state = 'trip'; draw('trip');
-        say('آي! وقعت على وشي 😵', {ms:2400});
+        say('آي! وقعت على وشي', {ms:2400});
         stateUntil = now + 1700;
       } else {
         const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy);
@@ -3253,7 +3253,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       draw('wave');
       place();
       setTimeout(() => { if(enabled && !qsOpen) draw(baseFrame()); }, 950);
-      if(!silent) say('رجعت! 🕸️ دوس عليّا واسألني أي حاجة.', {ms:4200, force:true});
+      if(!silent) say('رجعت! دوس عليّا واسألني أي حاجة.', {ms:4200, force:true});
       if(!RM){ lastT = performance.now(); raf = requestAnimationFrame(loop); }
     } else {
       cancelAnimationFrame(raf); raf = 0;
@@ -3273,14 +3273,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     else clearWeb();
   });
 
-  let stored = null;
-  try{ stored = localStorage.getItem('easterEggEnabled') ?? localStorage.getItem('buddyEnabled'); }catch(e){}
-  setEnabled(stored === null ? true : stored === '1', true);
-  if(enabled){
-    setTimeout(() => {
-      if(enabled && !qsOpen) say('أهلًا بيك! 👋 أنا سبايدرمان البورتفوليو — دوس عليّا واسألني عن الـ CV أو الشهادات أو أي حاجة.', {ms:6000});
-    }, 3400);
-  }
+  // Easter Egg is opt-in: it always starts closed on page load, and the visitor turns it on from the nav.
+  setEnabled(false, true);
 })();
 </script>
 </body>
