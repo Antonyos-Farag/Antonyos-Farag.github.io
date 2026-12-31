@@ -188,6 +188,25 @@
   }
   .kbd-btn:hover{color:var(--accent);border-color:var(--accent)}
   .kbd-btn kbd{font-family:var(--mono);font-size:.68rem;background:rgba(255,255,255,.07);padding:0 .28rem;border-radius:3px}
+  /* pixel buddy toggle */
+  .buddy-toggle{position:relative;display:flex;align-items:center;gap:.5rem;cursor:pointer;white-space:nowrap;user-select:none}
+  .buddy-toggle-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;transition:color .25s}
+  .buddy-toggle:hover .buddy-toggle-label{color:var(--accent-2)}
+  .buddy-toggle input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+  .buddy-switch{
+    width:40px;height:22px;border-radius:999px;flex-shrink:0;position:relative;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-strong);
+    transition:background .3s,border-color .3s,box-shadow .3s;
+  }
+  .buddy-knob{
+    position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;
+    background:var(--muted);transition:transform .3s cubic-bezier(.2,.8,.3,1),background .3s;
+    box-shadow:0 2px 6px rgba(0,0,0,.4);
+  }
+  .buddy-toggle input:checked + .buddy-switch{background:color-mix(in srgb,var(--accent-2) 28%,transparent);border-color:var(--accent-2);box-shadow:0 0 14px color-mix(in srgb,var(--accent-2) 45%,transparent)}
+  .buddy-toggle input:checked + .buddy-switch .buddy-knob{transform:translateX(18px);background:var(--accent-2)}
+  .buddy-toggle input:focus-visible + .buddy-switch{outline:2px solid var(--accent);outline-offset:3px}
+  @media(max-width:960px){.buddy-toggle-label{display:none}}
   .nav-cta{
     font-family:var(--mono);font-size:.79rem;padding:.5rem 1rem;border:1px solid var(--line-strong);
     border-radius:999px;color:var(--text);transition:.25s;white-space:nowrap;display:inline-block;
@@ -557,6 +576,66 @@
   }
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
+  /* ---------- pixel buddy (الوكيل الصغنان) ---------- */
+  .buddy-wrap{
+    position:fixed;top:0;left:0;width:64px;height:64px;z-index:101;
+    pointer-events:none;will-change:transform;
+  }
+  .buddy-wrap[hidden]{display:none !important}
+  .buddy-sprite{
+    position:absolute;inset:0;width:64px;height:64px;padding:0;border:0;background:none;
+    pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .buddy-sprite canvas{
+    width:64px;height:64px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;
+    filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));
+  }
+  .buddy-sprite.flip canvas{transform:scaleX(-1)}
+  .buddy-shadow{
+    position:absolute;left:50%;bottom:1px;width:40px;height:8px;border-radius:50%;
+    background:rgba(0,0,0,.42);transform:translateX(-50%);filter:blur(2px);transition:opacity .25s;
+  }
+  .buddy-wrap.no-shadow .buddy-shadow{opacity:0}
+  .buddy-ui{
+    position:absolute;bottom:calc(100% + 12px);left:0;width:264px;
+    display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;pointer-events:none;
+  }
+  .buddy-wrap.ui-end .buddy-ui{left:auto;right:0;align-items:flex-end}
+  .buddy-ui.retreat-note{bottom:auto;top:calc(100% + 10px)}
+  .buddy-bubble{
+    position:relative;max-width:264px;background:linear-gradient(160deg,var(--card-2),var(--bg-2));
+    border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:14px;
+    color:var(--text);font-size:.86rem;line-height:1.75;padding:.65rem .8rem;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);pointer-events:auto;
+    opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);
+    transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.3,1),visibility .25s;
+  }
+  .buddy-bubble.show{opacity:1;visibility:visible;transform:none}
+  .buddy-bubble::after{
+    content:'';position:absolute;bottom:-6px;left:26px;width:12px;height:12px;
+    background:var(--bg-2);border-right:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+    border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);transform:rotate(45deg);
+  }
+  .buddy-wrap.ui-end .buddy-bubble::after{left:auto;right:26px}
+  .buddy-ui.retreat-note .buddy-bubble::after{bottom:auto;top:-6px;transform:rotate(225deg)}
+  .buddy-bubble a{color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+  .buddy-bubble b{color:var(--accent-2)}
+  .buddy-bubble ul{list-style:none;display:grid;gap:.15rem;margin-top:.2rem}
+  .buddy-bubble li::before{content:'▸ ';color:var(--accent)}
+  .buddy-qs{display:flex;flex-wrap:wrap;gap:.45rem;max-width:280px;pointer-events:auto}
+  .buddy-qs[hidden]{display:none}
+  .buddy-q{
+    font-family:var(--font);font-size:.78rem;font-weight:600;color:var(--accent-2);
+    background:color-mix(in srgb,var(--bg-2) 88%,transparent);border:1px solid color-mix(in srgb,var(--accent-2) 55%,transparent);
+    border-radius:999px;padding:.38rem .7rem;cursor:pointer;transition:.22s;backdrop-filter:blur(6px);
+  }
+  .buddy-q:hover,.buddy-q:focus-visible{background:var(--accent-2);color:#04140c;transform:translateY(-1px)}
+  @media(max-width:640px){
+    .buddy-ui{width:236px}
+    .buddy-bubble{max-width:236px;font-size:.82rem}
+    .buddy-qs{max-width:250px}
+  }
+
   footer{border-top:1px solid var(--line);padding:2.1rem 0;text-align:center;color:var(--muted-2);font-size:.82rem;position:relative;z-index:1}
   footer .mono{font-family:var(--mono)}
   footer a{color:var(--accent);transition:.2s}
@@ -637,7 +716,7 @@
 
   /* ---------- print ---------- */
   @media print{
-    nav.top,.rail,.to-top,.hint,.cursor-dot,.cursor-ring,.progress,.spotlight,
+    nav.top,.rail,.to-top,.hint,.cursor-dot,.cursor-ring,.progress,.spotlight,.buddy-wrap,
     #net-canvas,.marquee,.modal,.palette,#matrix,#boot,.hero-glow{display:none !important}
     body{background:#fff;color:#111}
     body::after{display:none}
@@ -685,6 +764,11 @@
     </ul>
     <div class="nav-right">
       <div class="clock" title="Local time in Giza, Egypt">📍 Giza <b id="clock">--:--</b></div>
+      <label class="buddy-toggle" title="تشغيل / إيقاف الوكيل الصغنان">
+        <span class="buddy-toggle-label">الوكيل</span>
+        <input type="checkbox" id="buddyToggle" aria-label="Show or hide the pixel buddy" checked>
+        <span class="buddy-switch" aria-hidden="true"><span class="buddy-knob"></span></span>
+      </label>
       <button class="kbd-btn" id="palBtn" aria-label="Open command palette"><span>Search</span> <kbd>/</kbd></button>
       <a class="nav-cta" href="https://github.com/Antonyos-Farag/HOW_AM_I./blob/main/Antonyos_Farag_CV.pdf" target="_blank" rel="noopener" data-magnetic>↓ CV (PDF)</a>
       <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
@@ -1240,6 +1324,18 @@
 </div>
 
 <div class="hint" id="hint">psst — press <b>/</b> to search · Konami code for something</div>
+
+<!-- ================= PIXEL BUDDY ================= -->
+<div class="buddy-wrap" id="buddy" hidden>
+  <div class="buddy-ui" id="buddyUi">
+    <div class="buddy-bubble" id="buddyBubble" dir="rtl" lang="ar" role="status" aria-live="polite"></div>
+    <div class="buddy-qs" id="buddyQs" dir="rtl" lang="ar" hidden></div>
+  </div>
+  <div class="buddy-shadow" aria-hidden="true"></div>
+  <button class="buddy-sprite" id="buddyBtn" type="button" aria-label="الوكيل الصغنان — دوس عليّا واسألني" aria-expanded="false">
+    <canvas id="buddyCanvas" width="16" height="16" aria-hidden="true"></canvas>
+  </button>
+</div>
 
 <script>
 /* ============================================================
@@ -2343,6 +2439,487 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     tgt.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'start'});
   });
 });
+
+/* ============================================================
+   25 · pixel buddy — الوكيل الصغنان
+   A tiny pixel-art companion: walks, hops, perches on panel
+   edges, naps on its belly, trips — and retreats when the
+   mouse plays near the panel it is sitting on.
+============================================================ */
+(function(){
+  const wrap = $('#buddy'), btn = $('#buddyBtn'), ui = $('#buddyUi');
+  const bubble = $('#buddyBubble'), qsBox = $('#buddyQs'), toggle = $('#buddyToggle');
+  const canvas = $('#buddyCanvas');
+  if(!wrap || !btn || !canvas || !toggle) return;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  const W = 64, H = 64;
+  const CV_URL = 'https://github.com/Antonyos-Farag/HOW_AM_I./blob/main/Antonyos_Farag_CV.pdf';
+  const PAL = {
+    k:'#161b2a', K:'#2b364e', s:'#ecba8c', S:'#c78f65', g:'#0d1626', l:'#7dd3fc',
+    e:'#0c121e', h:'#14a8bc', H:'#22d3ee', d:'#0c768a', p:'#263248', P:'#192232',
+    w:'#e8eef7', c:'#34f5a2', m:'#914a48', r:'#fb7185'
+  };
+  const FRAMES = {
+    stand:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "......dddd......","...hhhHHHHhhh...","..hhhHHccHHhhh..","..shhHHHHHHhhs..",
+      "..shhhhhhhhhhs..","...dddddddddd...","....ppp..ppp....","....www..www...."
+    ],
+    blink:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgeesgeesk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "......dddd......","...hhhHHHHhhh...","..hhhHHccHHhhh..","..shhHHHHHHhhs..",
+      "..shhhhhhhhhhs..","...dddddddddd...","....ppp..ppp....","....www..www...."
+    ],
+    walk1:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "......dddd......","...hhhHHHHhhh...","..shhHHccHHhhs..","...hHHHHHHHHh...",
+      "...hhhhhhhhhh...","...dddddddddd...","...pppp..ppp....","...www....www..."
+    ],
+    walk2:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "......dddd......","...hhhHHHHhhh...","..hhsHHccHHshh..","...hHHHHHHHHh...",
+      "...hhhhhhhhhh...","...dddddddddd...","....ppp..pppp...","....www...www..."
+    ],
+    sit:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "......dddd......","...hhhHHHHhhh...","..shhHHccHHhhs..","..shhhhhhhhhhs..",
+      "...dddddddddd...","....pppppppp....","....ppp..ppp....","....www..www...."
+    ],
+    belly1:[
+      "................","................","................","..........pPp...",
+      ".........pppp...","...kkkkkkhhh....","..kKKKKKKHhh....","..kssssssHhh....",
+      "..ksgllgshhh....","..ksssSsshhh....","...kssmmdddd....","....sSSss.......",
+      "....ssww........","................","................","................"
+    ],
+    belly2:[
+      "................","................",".........ppp....",".........pPpp...",
+      "..........ppp...","...kkkkkkhhh....","..kKKKKKKHhh....","..kssssssHhh....",
+      "..ksgllgshhh....","..ksssSsshhh....","...kssmmdddd....","....sSSss.......",
+      "....ssww........","................","................","................"
+    ],
+    trip:[
+      "................","................","................","................",
+      "................","................","................","..........ppp...",
+      "..kkkkk..pppp...",".kKKKKKkhhhh....",".kseesekhHHh....",".ksssssshhhh....",
+      "..sswwss........","................","................","................"
+    ],
+    startle:[
+      "....r...........","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...kseesseesk...","...ksssSssssk...","....kssrrssk....",".....sSSSSs.....",
+      "..s...dddd...s..",".shhhhHHHHhhhs..",".shhhHHccHHhhs..","..shhHHHHHHhhs..",
+      "....hhhhhhhh....","....dddddddd....","....ppp..ppp....","...wwww..wwww..."
+    ],
+    hop:[
+      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
+      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
+      "..s...dddd...s..",".shhhhHHHHhhhs..",".shhhHHccHHhhs..","..shhHHHHHHhs...",
+      "....dddddddd....","....ppp..ppp....","...ppp....ppp...","...www....www..."
+    ],
+    wave:[
+      "..............ss","....kkkkkkkk..sh","...kKKKKKKKKk.sh","...kssssssssk.sh",
+      "...ksgllsgllskh.","...ksssSssssk.h.","....kssmmssk..h.",".....sSSSSs...h.",
+      "......dddd....h.","...hhhHHHHhhh.h.","..shhHHccHHhhhsh","..shhHHHHHHhhhs.",
+      "...hhhhhhhhhh...","...dddddddddd...","....ppp..ppp....","....www..www...."
+    ]
+  };
+
+  let frame = 'stand';
+  function draw(name){
+    const f = FRAMES[name] || FRAMES.stand;
+    frame = name;
+    ctx.clearRect(0, 0, 16, 16);
+    for(let yy = 0; yy < 16; yy++){
+      const row = f[yy];
+      for(let xx = 0; xx < 16; xx++){
+        const col = PAL[row[xx]];
+        if(col){ ctx.fillStyle = col; ctx.fillRect(xx, yy, 1, 1); }
+      }
+    }
+  }
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = arr => arr[(Math.random() * arr.length) | 0];
+
+  const ANSWERS = [
+    { q:'الـ CV بتاعك', html:`الـ CV الرسمي اهو، متستعجلش 😎<br><a href="${CV_URL}" target="_blank" rel="noopener">افتح الـ CV 📄</a>` },
+    { q:'الشهادات بتاعتك', html:`عندي حبة حلوين.. أبرزهم:<ul>
+      <li><b>CyberOps Associate</b> — Cisco · 92/100</li>
+      <li><b>Network Security</b> — NTI/ITIDA · 99.5%</li>
+      <li><b>ML Specialization + Neural Networks</b> — DeepLearning.AI / Stanford</li>
+      <li><b>HCIA-AI V4.0</b> — Huawei ICT Academy</li>
+      <li><b>TryHackMe</b> — Top 1% عالميًا (~6,000)</li></ul>
+      والباقي كله في قسم <a href="#certs">Certifications</a> تحت 👇` },
+    { q:'شغال على ايه دلوقتي؟', html:`مركز في كذا حاجة:<ul>
+      <li>SOC Level 2 + Advanced Endpoint Investigations</li>
+      <li>بكمل مسار الـ Deep Learning من DeepLearning.AI</li>
+      <li>بطور شغل الـ NMT عربي → English (Transformer vs Mamba)</li>
+      <li>وبدور على internship في Network Security أو ML/AI 👀</li></ul>` },
+    { q:'بتعرف تعمل إيه؟', html:`دي الحتة بتاعتي:<ul>
+      <li><b>Security:</b> Elastic SIEM · Splunk · Wireshark · Nmap · Snort/Zeek</li>
+      <li><b>AI/ML:</b> Python · PyTorch · scikit-learn · pandas</li>
+      <li><b>DFIR:</b> Sigma · YARA · Volatility · Autopsy</li></ul>` },
+    { q:'وريني مشاريعك', html:`عندي 8 مشاريع موثقة.. منهم:<ul>
+      <li>Elastic SIEM Lab — قُدت فريق من 5</li>
+      <li>Surge Pricing بـ SVR — R² 0.9724</li>
+      <li>Arabic→English NMT — Transformer vs Mamba</li>
+      <li>ChessBot — alpha-beta + PVS</li></ul>
+      <a href="#projects">شوفهم كلهم هنا 👇</a>` },
+    { q:'مين أنت؟', html:`أنا أنطونيوس فارغ 👋 طالب Robotics Software Engineering في Helwan National — تركيزي Network Security (SOC · SIEM · DFIR) و Machine Learning. موجود في الجيزة، ومفتوح لـ internships و junior roles.` },
+    { q:'أوصلك إزاي؟', html:`أسرع طريقة الإيميل:<br><a href="mailto:antonyosfarag6@gmail.com">antonyosfarag6@gmail.com</a><br>أو من قسم <a href="#contact">Contact</a> تحت — كل اللينكات هناك 👇` }
+  ];
+  ANSWERS.forEach(a => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'buddy-q'; b.textContent = a.q;
+    b.addEventListener('click', () => { say(a.html, {sticky:true}); draw('wave'); setTimeout(() => { if(!qsOpen) return; draw(baseFrame()); }, 900); });
+    qsBox.appendChild(b);
+  });
+
+  const POKE_LINES = [
+    'إوعى يا عم إيدك! 😤',
+    'آه تصويطة! 😵 إيدك تقيلة يا وحش',
+    'براحة عليا يا عم، أنا لسه صغنان 🥺',
+    'إيه! بتهزر معايا بالماوس؟ 👀',
+    'خلاص خلاص فهمت.. عايز تسألني؟ دوس على أي سؤال تحت 😎'
+  ];
+  const IDLE_LINES = [
+    'قاعد هنا ومستريح.. 😌',
+    'الـ CV جاهز لو حد سأل 👀',
+    'زهقان شوية.. حد يكلمني؟',
+    'المكان هنا هادي.. ومريح أوي 😎'
+  ];
+
+  /* ---------- speech ---------- */
+  let sayTimer = 0, qsOpen = false;
+  function say(html, opts){
+    opts = opts || {};
+    bubble.innerHTML = html;
+    bubble.classList.add('show');
+    clearTimeout(sayTimer);
+    if(!opts.sticky){
+      const ms = opts.ms || clamp(2600 + html.replace(/<[^>]*>/g, '').length * 34, 3200, 8500);
+      sayTimer = setTimeout(hideBubble, ms);
+    }
+  }
+  function hideBubble(){ bubble.classList.remove('show'); }
+
+  function setQs(open){
+    qsOpen = open;
+    qsBox.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if(open){
+      say('أهلًا بيك! 👋 اسألني أي حاجة من دول، وأنا أجاوبك على طول.', {sticky:true});
+      draw('wave');
+      setTimeout(() => { if(qsOpen) draw(baseFrame()); }, 1100);
+    } else {
+      hideBubble();
+      if(state === 'walk' || state === 'flee' || state === 'hop') state = 'idle';
+      draw(baseFrame());
+      stateUntil = performance.now() + 1400;
+    }
+  }
+
+  /* ---------- movement state ---------- */
+  const bottomY = () => Math.max(76, innerHeight - H - 14);
+  let enabled = false, raf = 0, lastT = performance.now();
+  let x = 16, y = bottomY(), tx = x, ty = y, dir = 1;
+  let state = 'idle', stateUntil = 0, targetKind = 'walk';
+  let anchorEl = null, anchorDX = 0, targetEl = null;
+  let hopFrom = {x:0,y:0}, hopStart = 0, pendingTripAt = 0;
+  let frameTimer = 0, walkPhase = false, bellyPhase = false, lastBlinkAt = 0;
+  let lastFleeAt = 0, hoverSince = 0;
+  const mouse = {x:-9999, y:-9999};
+
+  function clampPos(){
+    x = clamp(x, 6, Math.max(6, innerWidth - W - 6));
+    y = clamp(y, 6, Math.max(6, innerHeight - H - 6));
+    tx = clamp(tx, 6, Math.max(6, innerWidth - W - 6));
+    ty = clamp(ty, 6, Math.max(6, innerHeight - H - 6));
+  }
+  function place(){
+    clampPos();
+    wrap.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    wrap.classList.toggle('ui-end', x > innerWidth / 2);
+    ui.classList.toggle('retreat-note', y < 150);
+    btn.classList.toggle('flip', dir < 0);
+    wrap.classList.toggle('no-shadow', state === 'perch' || state === 'belly');
+  }
+  function baseFrame(){
+    if(state === 'perch') return 'sit';
+    if(state === 'belly') return bellyPhase ? 'belly2' : 'belly1';
+    return 'stand';
+  }
+  function homePoint(){ return {x:16, y:bottomY()}; }
+  function safePoint(){
+    const cands = [
+      homePoint(),
+      {x:Math.max(6, innerWidth - W - 80), y:bottomY()},
+      {x:16, y:82},
+      {x:Math.max(6, innerWidth - W - 16), y:82}
+    ];
+    let best = cands[0], bestD = -1;
+    cands.forEach(c => {
+      const d = Math.hypot(c.x - mouse.x, c.y - mouse.y);
+      if(d > bestD){ bestD = d; best = c; }
+    });
+    return best;
+  }
+  function panelCandidates(){
+    const out = [];
+    const nav = $('#nav');
+    if(nav){
+      const gutter = (innerWidth - Math.min(1140, innerWidth * .92)) / 2;
+      if(gutter > 100) out.push({x:gutter - W - 10, y:10, el:nav});
+    }
+    $$('#term, #shell, .proj, .skill-card, .glance-item, .contact-box').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if(r.width < 140 || r.bottom < 90 || r.top > innerHeight - 30) return;
+      out.push({x:clamp(r.left + 12, 6, innerWidth - W - 6), y:r.top - H + 8, el});
+      out.push({x:clamp(r.right - W - 12, 6, innerWidth - W - 6), y:r.top - H + 8, el});
+    });
+    return out;
+  }
+  function inRect(px, py, r, pad){
+    return px >= r.left - pad && px <= r.right + pad && py >= r.top - pad && py <= r.bottom + pad;
+  }
+
+  function startWalkTo(px, py, kind, el, now){
+    state = 'walk'; targetKind = kind; targetEl = el || null;
+    tx = clamp(px, 6, innerWidth - W - 6);
+    ty = clamp(py, 6, innerHeight - H - 6);
+    if(Math.abs(tx - x) > 2) dir = tx > x ? 1 : -1;
+    pendingTripAt = (kind === 'walk' && Math.random() < 0.16) ? now + rnd(900, 1800) : 0;
+    frameTimer = 0;
+  }
+  function startHop(px, py, now){
+    state = 'hop'; targetKind = 'walk'; targetEl = null;
+    hopFrom = {x, y}; hopStart = now;
+    tx = clamp(px, 6, innerWidth - W - 6);
+    ty = clamp(py, 6, innerHeight - H - 6);
+    if(Math.abs(tx - x) > 2) dir = tx > x ? 1 : -1;
+    draw('hop');
+  }
+  function arrive(now){
+    pendingTripAt = 0;
+    if(targetKind === 'perch' && targetEl){
+      state = 'perch'; anchorEl = targetEl;
+      anchorDX = x - anchorEl.getBoundingClientRect().left;
+      draw('sit');
+      stateUntil = now + rnd(6500, 11000);
+    } else {
+      state = 'idle'; anchorEl = null; targetEl = null;
+      draw('stand');
+      stateUntil = now + rnd(2400, 4800);
+    }
+    targetKind = 'walk';
+  }
+  function flee(now, line){
+    if(now - lastFleeAt < 900) return;
+    lastFleeAt = now;
+    const p = safePoint();
+    anchorEl = null;
+    startWalkTo(p.x, p.y, 'walk', null, now);
+    state = 'flee';
+    if(line) say(line);
+    draw('startle');
+  }
+  function startBelly(now){
+    state = 'belly'; bellyPhase = false; frameTimer = 0;
+    const cands = panelCandidates().filter(c => c.el && c.el.id !== 'nav');
+    if(cands.length && Math.random() < 0.6){
+      const c = pick(cands);
+      anchorEl = c.el; anchorDX = c.x - c.el.getBoundingClientRect().left;
+      const r = c.el.getBoundingClientRect();
+      x = c.x; y = r.top - 38;
+    } else {
+      anchorEl = null;
+      x = rnd(16, Math.max(16, innerWidth - W - 16)); y = bottomY() - 22;
+    }
+    draw('belly1');
+    say('عجبتك الحتة دي ولا بتاع؟ 😎', {ms:3600});
+    stateUntil = now + rnd(4200, 6200);
+  }
+  function chooseNext(now){
+    if(qsOpen || document.hidden){ stateUntil = now + 1200; return; }
+    const r = Math.random();
+    if(r < 0.30){
+      const cands = panelCandidates();
+      if(cands.length){ const c = pick(cands); startWalkTo(c.x, c.y, 'perch', c.el, now); return; }
+    }
+    if(r < 0.54){
+      startWalkTo(rnd(14, Math.max(15, innerWidth - W - 14)), bottomY(), 'walk', null, now);
+    } else if(r < 0.70){
+      const onGround = y > innerHeight - 150;
+      if(onGround) startHop(clamp(x + pick([-1, 1]) * rnd(90, 220), 8, innerWidth - W - 8), bottomY(), now);
+      else startHop(x, y, now);
+    } else if(r < 0.84){
+      startBelly(now);
+    } else {
+      state = 'idle'; anchorEl = null; draw('stand');
+      stateUntil = now + rnd(2600, 5200);
+      if(Math.random() < 0.4) say(pick(IDLE_LINES));
+    }
+  }
+
+  function snapToAnchor(){
+    if(!anchorEl) return true;
+    const r = anchorEl.getBoundingClientRect();
+    if(r.bottom < 70 || r.top > innerHeight + 40) return false;
+    x = clamp(r.left + anchorDX, 6, innerWidth - W - 6);
+    if(state === 'belly') y = r.top - 38;
+    else if(state === 'perch') y = (anchorEl.id === 'nav') ? 10 : r.top - H + 8;
+    return true;
+  }
+
+  function tick(dt, now){
+    if(state === 'perch' || state === 'belly'){
+      if(!snapToAnchor()){ anchorEl = null; state = 'idle'; draw('stand'); stateUntil = now + 600; }
+    }
+    if(state === 'walk' || state === 'flee'){
+      if(pendingTripAt && now >= pendingTripAt){
+        pendingTripAt = 0;
+        state = 'trip'; draw('trip');
+        say('آي! وقعت على وشي 😵', {ms:2400});
+        stateUntil = now + 1700;
+      } else {
+        const dx = tx - x, dy = ty - y, dist = Math.hypot(dx, dy);
+        const speed = (state === 'flee' ? 0.42 : 0.17) * dt;
+        if(Math.abs(dx) > 2) dir = dx > 0 ? 1 : -1;
+        if(dist < 5){ arrive(now); }
+        else {
+          const step = Math.min(dist, speed);
+          x += dx / dist * step; y += dy / dist * step;
+          frameTimer += dt;
+          if(frameTimer > 150){ frameTimer = 0; walkPhase = !walkPhase; draw(walkPhase ? 'walk1' : 'walk2'); }
+        }
+      }
+    } else if(state === 'hop'){
+      const p = clamp((now - hopStart) / 520, 0, 1);
+      x = lerp(hopFrom.x, tx, p);
+      y = lerp(hopFrom.y, ty, p) - Math.sin(p * Math.PI) * 36;
+      if(p >= 1){ y = ty; arrive(now); }
+    } else if(state === 'trip'){
+      if(now >= stateUntil){ draw('stand'); state = 'idle'; stateUntil = now + rnd(1200, 2600); }
+    } else if(state === 'belly'){
+      frameTimer += dt;
+      if(frameTimer > 430){ frameTimer = 0; bellyPhase = !bellyPhase; draw(bellyPhase ? 'belly2' : 'belly1'); }
+      if(now >= stateUntil){ state = 'idle'; anchorEl = null; draw('stand'); stateUntil = now + rnd(2000, 4000); }
+    } else {
+      if(now - lastBlinkAt > rnd(2800, 4200) && frame !== 'blink'){
+        lastBlinkAt = now;
+        draw('blink');
+        const st = state;
+        setTimeout(() => { if(enabled && state === st && !qsOpen) draw(baseFrame()); }, 150);
+      }
+      if(now >= stateUntil && !qsOpen) chooseNext(now);
+    }
+    place();
+  }
+
+  function loop(t){
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(50, t - lastT); lastT = t;
+    if(!enabled || document.hidden) return;
+    if(qsOpen){
+      if(state === 'walk' || state === 'flee' || state === 'hop') state = 'idle';
+      place();
+      return;
+    }
+    tick(dt, t);
+  }
+
+  /* ---------- mouse awareness ---------- */
+  let mouseQueued = false;
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    if(mouseQueued) return;
+    mouseQueued = true;
+    requestAnimationFrame(() => { mouseQueued = false; checkMouse(performance.now()); });
+  }, {passive:true});
+
+  function checkMouse(now){
+    if(!enabled || qsOpen || RM || document.hidden) return;
+    const nearBuddy = mouse.x > x - 14 && mouse.x < x + W + 14 && mouse.y > y - 14 && mouse.y < y + H + 14;
+    if(!nearBuddy){ hoverSince = 0; }
+    else if(!hoverSince){ hoverSince = now; }
+
+    const onPanel = (state === 'perch' || state === 'belly') && anchorEl;
+    if(onPanel && inRect(mouse.x, mouse.y, anchorEl.getBoundingClientRect(), 46)){
+      flee(now, pick(POKE_LINES));
+      return;
+    }
+    if(state === 'walk' && targetKind === 'perch' && targetEl && inRect(mouse.x, mouse.y, targetEl.getBoundingClientRect(), 34)){
+      flee(now, pick(POKE_LINES));
+      return;
+    }
+    if(nearBuddy && hoverSince && now - hoverSince > 550 && now - lastFleeAt > 4000){
+      flee(now, pick(POKE_LINES));
+    }
+  }
+
+  /* ---------- poke / questions ---------- */
+  btn.addEventListener('click', () => {
+    if(!enabled) return;
+    draw('startle');
+    if(qsOpen){
+      say(pick(POKE_LINES), {sticky:true});
+      setTimeout(() => { if(qsOpen) draw(baseFrame()); }, 650);
+    } else {
+      say(pick(POKE_LINES), {sticky:true});
+      setQs(true);
+    }
+  });
+  document.addEventListener('click', e => {
+    if(qsOpen && !wrap.contains(e.target)) setQs(false);
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && qsOpen) setQs(false);
+  });
+
+  /* ---------- enable / disable ---------- */
+  function setEnabled(on, silent){
+    enabled = on;
+    toggle.checked = on;
+    wrap.hidden = !on;
+    try{ localStorage.setItem('buddyEnabled', on ? '1' : '0'); }catch(e){}
+    if(on){
+      cancelAnimationFrame(raf);
+      const hp = homePoint();
+      if(!wrap.dataset.placed){ x = hp.x; y = hp.y; tx = x; ty = y; wrap.dataset.placed = '1'; }
+      state = RM ? 'idle' : state;
+      stateUntil = performance.now() + rnd(2600, 4200);
+      draw('wave');
+      place();
+      setTimeout(() => { if(enabled && !qsOpen) draw(baseFrame()); }, 950);
+      if(!silent) say('أنا رجعت! 👋 دوس عليّا واسألني أي حاجة.', {ms:4200});
+      if(!RM){ lastT = performance.now(); raf = requestAnimationFrame(loop); }
+    } else {
+      cancelAnimationFrame(raf); raf = 0;
+      if(qsOpen) setQs(false);
+      hideBubble();
+    }
+  }
+  toggle.addEventListener('change', () => setEnabled(toggle.checked));
+
+  window.addEventListener('resize', () => {
+    if(enabled){ clampPos(); if(!snapToAnchor()){ /* keep last spot */ } place(); }
+  });
+
+  let stored = null;
+  try{ stored = localStorage.getItem('buddyEnabled'); }catch(e){}
+  setEnabled(stored === null ? true : stored === '1', true);
+  if(enabled){
+    setTimeout(() => {
+      if(enabled && !qsOpen) say('أهلًا بيك! 👋 أنا الوكيل الصغنان — دوس عليّا واسألني عن الـ CV أو الشهادات أو أي حاجة.', {ms:6000});
+    }, 3400);
+  }
+})();
 </script>
 </body>
 </html>
