@@ -190,8 +190,10 @@
   .kbd-btn kbd{font-family:var(--mono);font-size:.68rem;background:rgba(255,255,255,.07);padding:0 .28rem;border-radius:3px}
   /* pixel buddy toggle */
   .buddy-toggle{position:relative;display:flex;align-items:center;gap:.5rem;cursor:pointer;white-space:nowrap;user-select:none}
-  .buddy-toggle-label{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;transition:color .25s}
-  .buddy-toggle:hover .buddy-toggle-label{color:var(--accent-2)}
+  .buddy-toggle-main{display:flex;align-items:center;gap:.35rem;color:var(--muted);transition:color .25s}
+  .buddy-toggle-icon{width:14px;height:14px;flex-shrink:0;color:var(--accent-2)}
+  .buddy-toggle-label{font-family:var(--mono);font-size:.72rem;color:inherit;letter-spacing:.04em;white-space:nowrap}
+  .buddy-toggle:hover .buddy-toggle-main{color:var(--accent-2)}
   .buddy-toggle input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
   .buddy-switch{
     width:40px;height:22px;border-radius:999px;flex-shrink:0;position:relative;
@@ -576,11 +578,17 @@
   }
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 
-  /* ---------- pixel buddy (الوكيل الصغنان) ---------- */
+  /* ---------- Spider-Man pixel buddy ---------- */
+  #buddyWeb{
+    position:fixed;inset:0;width:100%;height:100%;z-index:100;
+    pointer-events:none;
+  }
   .buddy-wrap{
     position:fixed;top:0;left:0;width:64px;height:64px;z-index:101;
+    --hang-rot:0deg;
     pointer-events:none;will-change:transform;
   }
+  .buddy-wrap.over-modal{z-index:10012}
   .buddy-wrap[hidden]{display:none !important}
   .buddy-sprite{
     position:absolute;inset:0;width:64px;height:64px;padding:0;border:0;background:none;
@@ -588,9 +596,10 @@
   }
   .buddy-sprite canvas{
     width:64px;height:64px;display:block;image-rendering:pixelated;image-rendering:crisp-edges;
+    transform:rotate(var(--hang-rot,0deg));
     filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));
   }
-  .buddy-sprite.flip canvas{transform:scaleX(-1)}
+  .buddy-sprite.flip canvas{transform:scaleX(-1) rotate(var(--hang-rot,0deg))}
   .buddy-shadow{
     position:absolute;left:50%;bottom:1px;width:40px;height:8px;border-radius:50%;
     background:rgba(0,0,0,.42);transform:translateX(-50%);filter:blur(2px);transition:opacity .25s;
@@ -716,7 +725,7 @@
 
   /* ---------- print ---------- */
   @media print{
-    nav.top,.rail,.to-top,.hint,.cursor-dot,.cursor-ring,.progress,.spotlight,.buddy-wrap,
+    nav.top,.rail,.to-top,.hint,.cursor-dot,.cursor-ring,.progress,.spotlight,.buddy-wrap,#buddyWeb,
     #net-canvas,.marquee,.modal,.palette,#matrix,#boot,.hero-glow{display:none !important}
     body{background:#fff;color:#111}
     body::after{display:none}
@@ -764,9 +773,12 @@
     </ul>
     <div class="nav-right">
       <div class="clock" title="Local time in Giza, Egypt">📍 Giza <b id="clock">--:--</b></div>
-      <label class="buddy-toggle" title="تشغيل / إيقاف الوكيل الصغنان">
-        <span class="buddy-toggle-label">الوكيل</span>
-        <input type="checkbox" id="buddyToggle" aria-label="Show or hide the pixel buddy" checked>
+      <label class="buddy-toggle" title="Easter Egg — تشغيل أو إيقاف سبايدرمان">
+        <span class="buddy-toggle-main">
+          <svg class="buddy-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="3.1" fill="currentColor"/><path d="M9.4 10.2C6.8 7 3.8 5.6 1.2 6.2M14.6 10.2c2.6-3.2 5.6-4.6 8.2-4M8.8 13l-6.4-.8M15.2 13l6.4-.8M9.2 16.6 4 20.8M14.8 16.6l5.2 4.2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+          <span class="buddy-toggle-label">Easter Egg</span>
+        </span>
+        <input type="checkbox" id="buddyToggle" aria-label="Easter Egg — show or hide Spider-Man" checked>
         <span class="buddy-switch" aria-hidden="true"><span class="buddy-knob"></span></span>
       </label>
       <button class="kbd-btn" id="palBtn" aria-label="Open command palette"><span>Search</span> <kbd>/</kbd></button>
@@ -1325,14 +1337,15 @@
 
 <div class="hint" id="hint">psst — press <b>/</b> to search · Konami code for something</div>
 
-<!-- ================= PIXEL BUDDY ================= -->
+<!-- ================= SPIDER-MAN PIXEL BUDDY ================= -->
+<canvas id="buddyWeb" width="1280" height="720" aria-hidden="true"></canvas>
 <div class="buddy-wrap" id="buddy" hidden>
   <div class="buddy-ui" id="buddyUi">
     <div class="buddy-bubble" id="buddyBubble" dir="rtl" lang="ar" role="status" aria-live="polite"></div>
     <div class="buddy-qs" id="buddyQs" dir="rtl" lang="ar" hidden></div>
   </div>
   <div class="buddy-shadow" aria-hidden="true"></div>
-  <button class="buddy-sprite" id="buddyBtn" type="button" aria-label="الوكيل الصغنان — دوس عليّا واسألني" aria-expanded="false">
+  <button class="buddy-sprite" id="buddyBtn" type="button" aria-label="سبايدرمان — دوس عليّا واسألني" aria-expanded="false">
     <canvas id="buddyCanvas" width="16" height="16" aria-hidden="true"></canvas>
   </button>
 </div>
@@ -2441,95 +2454,141 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 
 /* ============================================================
-   25 · pixel buddy — الوكيل الصغنان
-   A tiny pixel-art companion: walks, hops, perches on panel
-   edges, naps on its belly, trips — and retreats when the
-   mouse plays near the panel it is sitting on.
+   25 · Spider-Man pixel buddy — Easter Egg
+   The existing companion, evolved into Spider-Man: walks,
+   hops, hangs upside-down, web-swings between panels, gets
+   lazy on an edge, and joins the terminal as a tiny dev.
 ============================================================ */
 (function(){
   const wrap = $('#buddy'), btn = $('#buddyBtn'), ui = $('#buddyUi');
   const bubble = $('#buddyBubble'), qsBox = $('#buddyQs'), toggle = $('#buddyToggle');
   const canvas = $('#buddyCanvas');
+  const webCanvas = $('#buddyWeb');
   if(!wrap || !btn || !canvas || !toggle) return;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
+  const webCtx = webCanvas ? webCanvas.getContext('2d') : null;
+
+  function resizeWeb(){
+    if(!webCanvas) return;
+    webCanvas.width = innerWidth;
+    webCanvas.height = innerHeight;
+  }
+  function clearWeb(){
+    if(webCtx && webCanvas) webCtx.clearRect(0, 0, webCanvas.width, webCanvas.height);
+  }
+  resizeWeb();
 
   const W = 64, H = 64;
   const CV_URL = 'https://github.com/Antonyos-Farag/HOW_AM_I./blob/main/Antonyos_Farag_CV.pdf';
   const PAL = {
-    k:'#161b2a', K:'#2b364e', s:'#ecba8c', S:'#c78f65', g:'#0d1626', l:'#7dd3fc',
-    e:'#0c121e', h:'#14a8bc', H:'#22d3ee', d:'#0c768a', p:'#263248', P:'#192232',
-    w:'#e8eef7', c:'#34f5a2', m:'#914a48', r:'#fb7185'
+    k:'#101827', r:'#d6202a', R:'#f44a52', b:'#2352cd', B:'#16348c',
+    w:'#f5f9ff', y:'#fbbf24', g:'#94a3b8'
   };
   const FRAMES = {
     stand:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "......dddd......","...hhhHHHHhhh...","..hhhHHccHHhhh..","..shhHHHHHHhhs..",
-      "..shhhhhhhhhhs..","...dddddddddd...","....ppp..ppp....","....www..www...."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", "....bbb..bbb....", "....bbb..bbb....", "...rrr....rrr...",
     ],
     blink:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgeesgeesk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "......dddd......","...hhhHHHHhhh...","..hhhHHccHHhhh..","..shhHHHHHHhhs..",
-      "..shhhhhhhhhhs..","...dddddddddd...","....ppp..ppp....","....www..www...."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krkkrrkkrk...",
+      "...krkkrrkkrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", "....bbb..bbb....", "....bbb..bbb....", "...rrr....rrr...",
     ],
     walk1:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "......dddd......","...hhhHHHHhhh...","..shhHHccHHhhs..","...hHHHHHHHHh...",
-      "...hhhhhhhhhh...","...dddddddddd...","...pppp..ppp....","...www....www..."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrr....", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", "...bbb....bbb...", "..rrr......rrr..", "..kkk......kkk..",
     ],
     walk2:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "......dddd......","...hhhHHHHhhh...","..hhsHHccHHshh..","...hHHHHHHHHh...",
-      "...hhhhhhhhhh...","...dddddddddd...","....ppp..pppp...","....www...www..."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "...rbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", ".....bbbbbb.....", ".....bb..bb.....", "....rrr..rrr....",
     ],
     sit:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "......dddd......","...hhhHHHHhhh...","..shhHHccHHhhs..","..shhhhhhhhhhs..",
-      "...dddddddddd...","....pppppppp....","....ppp..ppp....","....www..www...."
-    ],
-    belly1:[
-      "................","................","................","..........pPp...",
-      ".........pppp...","...kkkkkkhhh....","..kKKKKKKHhh....","..kssssssHhh....",
-      "..ksgllgshhh....","..ksssSsshhh....","...kssmmdddd....","....sSSss.......",
-      "....ssww........","................","................","................"
-    ],
-    belly2:[
-      "................","................",".........ppp....",".........pPpp...",
-      "..........ppp...","...kkkkkkhhh....","..kKKKKKKHhh....","..kssssssHhh....",
-      "..ksgllgshhh....","..ksssSsshhh....","...kssmmdddd....","....sSSss.......",
-      "....ssww........","................","................","................"
-    ],
-    trip:[
-      "................","................","................","................",
-      "................","................","................","..........ppp...",
-      "..kkkkk..pppp...",".kKKKKKkhhhh....",".kseesekhHHh....",".ksssssshhhh....",
-      "..sswwss........","................","................","................"
-    ],
-    startle:[
-      "....r...........","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...kseesseesk...","...ksssSssssk...","....kssrrssk....",".....sSSSSs.....",
-      "..s...dddd...s..",".shhhhHHHHhhhs..",".shhhHHccHHhhs..","..shhHHHHHHhhs..",
-      "....hhhhhhhh....","....dddddddd....","....ppp..ppp....","...wwww..wwww..."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      "...bbbbbbbbbb...", "...bbb....bbb...", "..rrr......rrr..", "..kkk......kkk..",
     ],
     hop:[
-      "................","....kkkkkkkk....","...kKKKKKKKKk...","...kssssssssk...",
-      "...ksgllsgllsk..","...ksssSssssk...","....kssmmssk....",".....sSSSSs.....",
-      "..s...dddd...s..",".shhhhHHHHhhhs..",".shhhHHccHHhhs..","..shhHHHHHHhs...",
-      "....dddddddd....","....ppp..ppp....","...ppp....ppp...","...www....www..."
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krrkkkkrrk...", "....krrrrrrk....", ".....kkkkkk.....", ".rrrrrrrrrrrrrr.",
+      ".rrrbbrrrrbbrrr.", ".rrbbbbbbbbbbrr.", "..kbbbbbbbbbkbk.", "...bbbbbbbbb....",
+      "....bbb..bbb....", "...bbb....bbb...", "...rrr....rrr...", "..kkk......kkk..",
+    ],
+    startle:[
+      "....y...........", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krrkkkkrrk...", "....krrrrrrk....", ".....kkkkkk.....", ".rrrrrrrrrrrrrr.",
+      ".rrrbbrrrrbbrrr.", ".rrbbbbbbbbbbrr.", "..kbbbbbbbbbkk..", "...bbbbbbbbb....",
+      "....bbb..bbb....", "....bbb..bbb....", "...rrr....rrr...", "..kkkk....kkkk..",
     ],
     wave:[
-      "..............ss","....kkkkkkkk..sh","...kKKKKKKKKk.sh","...kssssssssk.sh",
-      "...ksgllsgllskh.","...ksssSssssk.h.","....kssmmssk..h.",".....sSSSSs...h.",
-      "......dddd....h.","...hhhHHHHhhh.h.","..shhHHccHHhhhsh","..shhHHHHHHhhhs.",
-      "...hhhhhhhhhh...","...dddddddddd...","....ppp..ppp....","....www..www...."
-    ]
+      "............rrrr", "....kkkkkkkk.rr.", "...krrrrrrrrk.rr", "...krwwrrwwrk.rr",
+      "...krwwrrwwrk.rr", "...krrkkkkrrk.rr", "....krrrrrrk..rr", "...rrrrrrrrrr.rr",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", "....bbb..bbb....", "....bbb..bbb....", "...rrr....rrr...",
+    ],
+    trip:[
+      "................", "................", ".............bbb", "............bbbb",
+      "...........kbbbk", "....kkkkk..rrr..", "...krrrrrkrrrr..", "..krrrrrrrkrrr..",
+      "..krkkrrrkbbbrr.", "..krrrrrrkbbb...", "...kkkkkkkrr....", "....krrr..rrr...",
+      "....rrrr........", "...rrrrrr.......", "...kkkkkk.......", "................",
+    ],
+    hang1:[
+      ".......ww.......", "......kwwk......", ".....rbbbbbr....", "....rrbbbbrr....",
+      "....bbbbbbbb....", "....kbbbbbbk....", ".....rrrrrr.....", "....rRrrrrRr....",
+      "...rrrkrrkrrr...", "...rkkrrrrkkr...", "....krrrrrrk....", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "....kkkkkkkk....", "..rrr.......r...", "..rrr.......rr..",
+    ],
+    hang2:[
+      ".......ww.......", "......kwwk......", "....rbbbbbbbr...", "...rrbbbbbrr....",
+      "...bbbbbbbbb....", "...kbbbbbbbk....", ".....rrrrrr.....", "....rRrrrrRr....",
+      "...rrrkrrrkr....", "...rkkrrrrkkr...", "....krrrrrrk....", "...kwwrrwwrrk...",
+      "...kwwrrwwrrk...", "....kkkkkkkk....", "............rrr.", "...........rrr..",
+    ],
+    swing:[
+      "............ww..", "...........rww..", "..........rrrr..", "....kkkkkk.rrr..",
+      "...krrrrrrkrr...", "...krwwrwwrk....", "....krrrrrrk....", "..rrrrrrrrrr....",
+      "..rrRbbbbbbRrr..", "..rrbbbbbbbbr...", "...bbbbbbbr.....", "...bbbbbbbrrr...",
+      "...bbbbrr.......", "....bbb..rrr....", "...rrr....kkk...", "..kkk...........",
+    ],
+    lazy1:[
+      ".............rr.", "............rbb.", "...........bbb..", "..........bbb...",
+      ".....kkkkkbbb...", "...krrrrrrkbbb..", "..krrrrrrrkbb...", "..krwwrrrkbb....",
+      "..krrrrrrrk.....", "...krrrrrk......", "....krrrk.......", "....rrrrk.......",
+      "...rrrrr........", "...kkkkk........", "................", "................",
+    ],
+    lazy2:[
+      "..........rr....", ".........rbb....", "..........bbb...", "..........bbb...",
+      ".....kkkkkbbb...", "...krrrrrrkbbb..", "..krrrrrrrkbbb..", "..krwwrrrkbbb...",
+      "..krrrrrrrk.....", "...krrrrrk......", "....krrrk.......", "....rrrrk.......",
+      "...rrrrr........", "...kkkkk........", "................", "................",
+    ],
+    dev1:[
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", "..rrrkkkkkkrrr..",
+      ".rrrkwwwwwwkrrr.", "..kkk.kkkk.kkk..", "....bbbbbbbb....", "...rrr....rrr...",
+    ],
+    dev2:[
+      "................", "....kkkkkkkk....", "...krrrrrrrrk...", "...krwwrrwwrk...",
+      "...krwwrrwwrk...", "...krrkkkkrrk...", "....krrrrrrk....", "...rrrrrrrrrr...",
+      "..rrbbrrrrbbrr..", "..rrbrrrrbrrr...", "..rkkbrrrrbkkr..", ".rrrrkkkkkkrrrr.",
+      ".rrrkwwwwwwkrrr.", "...kkk.kkkk.kkk.", "....bbbbbbbb....", "...rrr....rrr...",
+    ],
+    think:[
+      "..y.............", "....kkkkkkkk....", "...krrrrrrrrk...", "...krkkrrkkrk...",
+      "...krkkrrkkrk...", "...krrkkkkrrkrr.", "....krrrrrrk.rr.", "...rrrrrrrrrrrr.",
+      "..rrbbrrrrbbrr..", "..rrbbbbbbbbb...", "..rkkbbbbbbkkr..", "..rrrbbbbbbbr...",
+      ".....bbbbbb.....", "....bbb..bbb....", "....bbb..bbb....", "...rrr....rrr...",
+    ],
   };
-
   let frame = 'stand';
   function draw(name){
     const f = FRAMES[name] || FRAMES.stand;
@@ -2571,7 +2630,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       <li>Arabic→English NMT — Transformer vs Mamba</li>
       <li>ChessBot — alpha-beta + PVS</li></ul>
       <a href="#projects">شوفهم كلهم هنا 👇</a>` },
-    { q:'مين أنت؟', html:`أنا أنطونيوس فارغ 👋 طالب Robotics Software Engineering في Helwan National — تركيزي Network Security (SOC · SIEM · DFIR) و Machine Learning. موجود في الجيزة، ومفتوح لـ internships و junior roles.` },
+    { q:'مين أنت؟', html:`أنا أنطونيوس فارغ 👋 — وهنا سبايدرمان البورتفوليو 🕸️ طالب Robotics Software Engineering في Helwan National، تركيزي Network Security (SOC · SIEM · DFIR) و Machine Learning. موجود في الجيزة، ومفتوح لـ internships و junior roles.` },
     { q:'أوصلك إزاي؟', html:`أسرع طريقة الإيميل:<br><a href="mailto:antonyosfarag6@gmail.com">antonyosfarag6@gmail.com</a><br>أو من قسم <a href="#contact">Contact</a> تحت — كل اللينكات هناك 👇` }
   ];
   ANSWERS.forEach(a => {
@@ -2592,20 +2651,64 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     'قاعد هنا ومستريح.. 😌',
     'الـ CV جاهز لو حد سأل 👀',
     'زهقان شوية.. حد يكلمني؟',
-    'المكان هنا هادي.. ومريح أوي 😎'
+    'المكان هنا هادي.. ومريح أوي 😎',
+    'الدنيا من برّه شكل.. ومن هنا شكل تاني 🕸️'
+  ];
+  const HANG_LINES = [
+    'الدنيا حلوة من هنا! 😎',
+    'إيه يا باشا، عامل إيه؟ 👋',
+    'أنا شايف الدنيا بشكل مختلف.',
+    'أهو ده الـ view الصح 😌'
+  ];
+  const ESCAPE_LINES = [
+    'مش هتعرف تمسكني! 🕸️',
+    'سلام يا هندسة! 👋',
+    'أنا أسرع من كده! 💨',
+    'إيييه.. على فين رايح؟ 😏'
+  ];
+  const LAZY_LINES = [
+    'عجبتك الحتة دي ولا إيه؟ 😎',
+    'أنا مرتاح كده، عندك اعتراض؟ 😌',
+    'قاعد على الحافة وبتفرج على الدنيا..'
+  ];
+  const DEV_LINES = [
+    'مين اللي كاتب الكود ده؟! 👀',
+    'ده محتاج Refactoring يا هندسة.',
+    'Works on my machine!',
+    'npm install وبعدين نبقى نشوف.'
+  ];
+  const INSPECT_LINES = [
+    'أراجع المشروع ده بسرعة 👀',
+    'الهيكلية نضيفة.. يعجبني.',
+    'ثانية واحدة أبص على التفاصيل..'
   ];
 
   /* ---------- speech ---------- */
   let sayTimer = 0, qsOpen = false;
+  let lastLine = '', lastSayAt = -10000;
+  function pickLine(arr){
+    if(arr.length < 2) return arr[0] || '';
+    const fresh = arr.filter(line => line !== lastLine);
+    return pick(fresh.length ? fresh : arr);
+  }
   function say(html, opts){
     opts = opts || {};
+    const now = performance.now();
+    const text = html.replace(/<[^>]*>/g, '').trim();
+    if(!opts.sticky){
+      if(text && text === lastLine && now - lastSayAt < 9000) return false;
+      if(!opts.force && now - lastSayAt < 1400) return false;
+    }
+    lastLine = text;
+    lastSayAt = now;
     bubble.innerHTML = html;
     bubble.classList.add('show');
     clearTimeout(sayTimer);
     if(!opts.sticky){
-      const ms = opts.ms || clamp(2600 + html.replace(/<[^>]*>/g, '').length * 34, 3200, 8500);
+      const ms = opts.ms || clamp(2600 + text.length * 34, 3200, 8500);
       sayTimer = setTimeout(hideBubble, ms);
     }
+    return true;
   }
   function hideBubble(){ bubble.classList.remove('show'); }
 
@@ -2619,7 +2722,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       setTimeout(() => { if(qsOpen) draw(baseFrame()); }, 1100);
     } else {
       hideBubble();
-      if(state === 'walk' || state === 'flee' || state === 'hop') state = 'idle';
+      if(['walk','flee','hop','swing','hang','dev','inspect'].includes(state)){
+        state = 'idle'; anchorEl = null; targetEl = null;
+        hangRot = 0; swingRot = 0;
+      }
       draw(baseFrame());
       stateUntil = performance.now() + 1400;
     }
@@ -2632,8 +2738,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   let state = 'idle', stateUntil = 0, targetKind = 'walk';
   let anchorEl = null, anchorDX = 0, targetEl = null;
   let hopFrom = {x:0,y:0}, hopStart = 0, pendingTripAt = 0;
-  let frameTimer = 0, walkPhase = false, bellyPhase = false, lastBlinkAt = 0;
-  let lastFleeAt = 0, hoverSince = 0;
+  let frameTimer = 0, walkPhase = false, lazyPhase = false, lastBlinkAt = 0;
+  let lastFleeAt = 0, hoverSince = 0, closeHoverSince = 0;
+  let hangAnchor = {x:100, y:0}, pendingHangAnchor = null, hangRot = 0;
+  let swingFrom = {x:0, y:0}, swingTo = {x:0, y:0}, swingAnchor = {x:100, y:0};
+  let swingStart = 0, swingDur = 900, swingR0 = 0, swingR1 = 0, swingA0 = 0, swingA1 = 0, swingRot = 0;
+  let devPhase = false, devThinkAt = 0, devLineAt = 0, devThinkingUntil = 0;
+  let lastLazyLineAt = -10000, lastDevQueue = -10000, lastInspectAt = -10000, lastModalInspectAt = -10000;
+  const shellEl = $('#shell'), shellInput = $('#shellInput');
   const mouse = {x:-9999, y:-9999};
 
   function clampPos(){
@@ -2645,14 +2757,21 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function place(){
     clampPos();
     wrap.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    wrap.style.setProperty('--hang-rot', (state === 'hang' ? hangRot : state === 'swing' ? swingRot : 0).toFixed(1) + 'deg');
     wrap.classList.toggle('ui-end', x > innerWidth / 2);
     ui.classList.toggle('retreat-note', y < 150);
     btn.classList.toggle('flip', dir < 0);
-    wrap.classList.toggle('no-shadow', state === 'perch' || state === 'belly');
+    wrap.classList.toggle('no-shadow', ['perch','lazy','dev','inspect','hang','swing'].includes(state));
+    const overEl = anchorEl || targetEl;
+    wrap.classList.toggle('over-modal', !!overEl && !!(overEl.classList && overEl.classList.contains('modal-card')) && ['inspect','swing','walk','hop'].includes(state));
   }
   function baseFrame(){
     if(state === 'perch') return 'sit';
-    if(state === 'belly') return bellyPhase ? 'belly2' : 'belly1';
+    if(state === 'lazy') return lazyPhase ? 'lazy2' : 'lazy1';
+    if(state === 'dev') return devPhase ? 'dev2' : 'dev1';
+    if(state === 'inspect') return 'think';
+    if(state === 'hang') return 'hang1';
+    if(state === 'swing') return 'swing';
     return 'stand';
   }
   function homePoint(){ return {x:16, y:bottomY()}; }
@@ -2694,91 +2813,222 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     tx = clamp(px, 6, innerWidth - W - 6);
     ty = clamp(py, 6, innerHeight - H - 6);
     if(Math.abs(tx - x) > 2) dir = tx > x ? 1 : -1;
-    pendingTripAt = (kind === 'walk' && Math.random() < 0.16) ? now + rnd(900, 1800) : 0;
+    pendingTripAt = (kind === 'walk' && !el && Math.random() < 0.14) ? now + rnd(900, 1800) : 0;
     frameTimer = 0;
   }
-  function startHop(px, py, now){
-    state = 'hop'; targetKind = 'walk'; targetEl = null;
+  function startHop(px, py, now, kind, el){
+    state = 'hop'; targetKind = kind || 'walk'; targetEl = el || null;
     hopFrom = {x, y}; hopStart = now;
     tx = clamp(px, 6, innerWidth - W - 6);
     ty = clamp(py, 6, innerHeight - H - 6);
     if(Math.abs(tx - x) > 2) dir = tx > x ? 1 : -1;
     draw('hop');
   }
+  function startSwingTo(px, py, kind, el, now){
+    px = clamp(px, 6, Math.max(6, innerWidth - W - 6));
+    py = clamp(py, 6, Math.max(6, innerHeight - H - 6));
+    const dist = Math.hypot(px - x, py - y);
+    if(RM || dist < 120){
+      if(dist < 90) startHop(px, py, now, kind, el);
+      else startWalkTo(px, py, kind, el, now);
+      return false;
+    }
+    state = 'swing'; targetKind = kind || 'walk'; targetEl = el || null;
+    swingFrom = {x, y}; swingTo = {x:px, y:py};
+    swingStart = now;
+    swingDur = clamp(680 + dist * 0.42, 760, 1250);
+    const fromC = {x:x + W/2, y:y + H/2};
+    const toC = {x:px + W/2, y:py + H/2};
+    swingAnchor = {
+      x: clamp(lerp(fromC.x, toC.x, 0.58), 64, Math.max(64, innerWidth - 64)),
+      y: 0
+    };
+    swingR0 = Math.hypot(fromC.x - swingAnchor.x, fromC.y - swingAnchor.y);
+    swingR1 = Math.hypot(toC.x - swingAnchor.x, toC.y - swingAnchor.y);
+    swingA0 = Math.atan2(fromC.x - swingAnchor.x, fromC.y - swingAnchor.y);
+    swingA1 = Math.atan2(toC.x - swingAnchor.x, toC.y - swingAnchor.y);
+    while(swingA1 - swingA0 > Math.PI) swingA1 -= Math.PI * 2;
+    while(swingA1 - swingA0 < -Math.PI) swingA1 += Math.PI * 2;
+    swingRot = swingA0 * 38;
+    if(Math.abs(px - x) > 2) dir = px > x ? 1 : -1;
+    pendingTripAt = 0;
+    draw('swing');
+    return true;
+  }
   function arrive(now){
     pendingTripAt = 0;
-    if(targetKind === 'perch' && targetEl){
-      state = 'perch'; anchorEl = targetEl;
+    const kind = targetKind;
+    const el = targetEl;
+    if(kind === 'perch' && el){
+      state = 'perch'; anchorEl = el;
       anchorDX = x - anchorEl.getBoundingClientRect().left;
       draw('sit');
       stateUntil = now + rnd(6500, 11000);
+    } else if(kind === 'lazy'){
+      state = 'lazy'; anchorEl = el || null;
+      if(anchorEl) anchorDX = x - anchorEl.getBoundingClientRect().left;
+      lazyPhase = false; frameTimer = 0;
+      draw('lazy1');
+      stateUntil = now + rnd(6000, 10000);
+      if(Math.random() < 0.55) say(pickLine(LAZY_LINES), {ms:3400});
+    } else if(kind === 'dev' && el){
+      state = 'dev'; anchorEl = el;
+      anchorDX = x - anchorEl.getBoundingClientRect().left;
+      devPhase = false; frameTimer = 0;
+      devThinkAt = now + rnd(2600, 4800);
+      devLineAt = now + rnd(4500, 8000);
+      draw('dev1');
+      stateUntil = now + rnd(8500, 12500);
+      if(Math.random() < 0.65) say(pickLine(DEV_LINES), {ms:3400, force:true});
+    } else if(kind === 'inspect' && el){
+      state = 'inspect'; anchorEl = el;
+      anchorDX = x - anchorEl.getBoundingClientRect().left;
+      draw('think');
+      stateUntil = now + (anchorEl.classList && anchorEl.classList.contains('modal-card') ? rnd(8000, 12000) : rnd(5200, 7800));
+      if(Math.random() < 0.55) say(pickLine(INSPECT_LINES), {ms:3200});
+    } else if(kind === 'hang'){
+      state = 'hang'; anchorEl = null;
+      hangAnchor = pendingHangAnchor || {x: clamp(x + W/2, 72, Math.max(72, innerWidth - 72)), y:0};
+      pendingHangAnchor = null;
+      draw('hang1');
+      stateUntil = now + rnd(7000, 11500);
+      say(pickLine(HANG_LINES), {ms:3600, force:true});
     } else {
-      state = 'idle'; anchorEl = null; targetEl = null;
+      state = 'idle'; anchorEl = null;
       draw('stand');
       stateUntil = now + rnd(2400, 4800);
     }
-    targetKind = 'walk';
+    targetKind = 'walk'; targetEl = null;
   }
-  function flee(now, line){
-    if(now - lastFleeAt < 900) return;
+  function escapeSwing(now, line){
+    if(now - lastFleeAt < 1100) return false;
     lastFleeAt = now;
+    anchorEl = null; targetEl = null; pendingHangAnchor = null; pendingTripAt = 0;
     const p = safePoint();
-    anchorEl = null;
-    startWalkTo(p.x, p.y, 'walk', null, now);
-    state = 'flee';
-    if(line) say(line);
-    draw('startle');
+    say(line || pickLine(ESCAPE_LINES), {ms:2800, force:true});
+    return startSwingTo(p.x, p.y, 'walk', null, now);
   }
-  function startBelly(now){
-    state = 'belly'; bellyPhase = false; frameTimer = 0;
-    const cands = panelCandidates().filter(c => c.el && c.el.id !== 'nav');
-    if(cands.length && Math.random() < 0.6){
+  function flee(now, line){ return escapeSwing(now, line); }
+  function startHang(now){
+    if(RM) return false;
+    const anchorX = clamp(x + W/2 + rnd(-120, 120), 72, Math.max(72, innerWidth - 72));
+    pendingHangAnchor = {x: anchorX, y: 0};
+    startSwingTo(anchorX - W/2, 72, 'hang', null, now);
+    return true;
+  }
+  function startLazy(now){
+    const cands = panelCandidates().filter(c => c.el && !['nav','shell','term'].includes(c.el.id));
+    if(cands.length && Math.random() < 0.78){
       const c = pick(cands);
-      anchorEl = c.el; anchorDX = c.x - c.el.getBoundingClientRect().left;
       const r = c.el.getBoundingClientRect();
-      x = c.x; y = r.top - 38;
+      const px = clamp(c.x, 6, innerWidth - W - 6);
+      const py = clamp(r.top - 46, 6, innerHeight - H - 6);
+      if(Math.hypot(px - x, py - y) > 240) startSwingTo(px, py, 'lazy', c.el, now);
+      else startWalkTo(px, py, 'lazy', c.el, now);
     } else {
-      anchorEl = null;
-      x = rnd(16, Math.max(16, innerWidth - W - 16)); y = bottomY() - 22;
+      startWalkTo(rnd(14, Math.max(15, innerWidth - W - 14)), bottomY() - 18, 'lazy', null, now);
     }
-    draw('belly1');
-    say('عجبتك الحتة دي ولا بتاع؟ 😎', {ms:3600});
-    stateUntil = now + rnd(4200, 6200);
+    return true;
+  }
+  function startDev(now){
+    if(!enabled || qsOpen || RM || document.hidden) return false;
+    if(!shellEl) return false;
+    const r = shellEl.getBoundingClientRect();
+    if(r.bottom < 90 || r.top > innerHeight - 40 || r.width < 140) return false;
+    if(state === 'dev'){ stateUntil = now + rnd(8500, 11500); return true; }
+    if(state === 'swing' || state === 'trip') return false;
+    const px = clamp(r.left + 16, 6, innerWidth - W - 6);
+    const py = clamp(r.top - H + 8, 6, innerHeight - H - 6);
+    if(Math.hypot(px - x, py - y) > 240) startSwingTo(px, py, 'dev', shellEl, now);
+    else startWalkTo(px, py, 'dev', shellEl, now);
+    return true;
+  }
+  function startInspect(el, now){
+    if(!el || !enabled || qsOpen || RM || document.hidden) return false;
+    const r = el.getBoundingClientRect();
+    if(r.bottom < 90 || r.top > innerHeight - 30 || r.width < 100) return false;
+    const px = clamp(r.right - W - 12, 6, innerWidth - W - 6);
+    const py = clamp(r.top - H + 8, 6, innerHeight - H - 6);
+    if(Math.hypot(px - x, py - y) > 250) startSwingTo(px, py, 'inspect', el, now);
+    else startWalkTo(px, py, 'inspect', el, now);
+    return true;
   }
   function chooseNext(now){
     if(qsOpen || document.hidden){ stateUntil = now + 1200; return; }
+    if(RM){ stateUntil = now + 2000; return; }
     const r = Math.random();
-    if(r < 0.30){
+    if(r < 0.16){ startHang(now); return; }
+    if(r < 0.34){
       const cands = panelCandidates();
-      if(cands.length){ const c = pick(cands); startWalkTo(c.x, c.y, 'perch', c.el, now); return; }
+      if(cands.length){
+        const c = pick(cands);
+        if(Math.hypot(c.x - x, c.y - y) > 320 && Math.random() < 0.5) startSwingTo(c.x, c.y, 'perch', c.el, now);
+        else startWalkTo(c.x, c.y, 'perch', c.el, now);
+        return;
+      }
     }
-    if(r < 0.54){
+    if(r < 0.46 && startDev(now)) return;
+    if(r < 0.62){
       startWalkTo(rnd(14, Math.max(15, innerWidth - W - 14)), bottomY(), 'walk', null, now);
-    } else if(r < 0.70){
+      return;
+    }
+    if(r < 0.74){
       const onGround = y > innerHeight - 150;
       if(onGround) startHop(clamp(x + pick([-1, 1]) * rnd(90, 220), 8, innerWidth - W - 8), bottomY(), now);
       else startHop(x, y, now);
-    } else if(r < 0.84){
-      startBelly(now);
-    } else {
-      state = 'idle'; anchorEl = null; draw('stand');
-      stateUntil = now + rnd(2600, 5200);
-      if(Math.random() < 0.4) say(pick(IDLE_LINES));
+      return;
     }
+    if(r < 0.88){ startLazy(now); return; }
+    state = 'idle'; anchorEl = null; draw('stand');
+    stateUntil = now + rnd(4200, 7800);
+    if(Math.random() < 0.35) say(pickLine(IDLE_LINES));
   }
-
   function snapToAnchor(){
     if(!anchorEl) return true;
+    if(state === 'inspect' && anchorEl.classList && anchorEl.classList.contains('modal-card')){
+      const m = $('#modal');
+      if(!m || !m.classList.contains('on')) return false;
+    }
     const r = anchorEl.getBoundingClientRect();
     if(r.bottom < 70 || r.top > innerHeight + 40) return false;
     x = clamp(r.left + anchorDX, 6, innerWidth - W - 6);
-    if(state === 'belly') y = r.top - 38;
+    if(state === 'lazy') y = r.top - 46;
     else if(state === 'perch') y = (anchorEl.id === 'nav') ? 10 : r.top - H + 8;
+    else if(state === 'dev' || state === 'inspect') y = r.top - H + 8;
     return true;
   }
 
+  function drawWeb(){
+    if(!webCtx || !webCanvas) return;
+    webCtx.clearRect(0, 0, webCanvas.width, webCanvas.height);
+    if(!enabled || RM || (state !== 'hang' && state !== 'swing')) return;
+    const a = state === 'hang' ? hangAnchor : swingAnchor;
+    const hand = state === 'hang'
+      ? {x: x + W/2, y: y + 8}
+      : {x: x + (dir > 0 ? 52 : 12), y: y + 6};
+    webCtx.save();
+    webCtx.strokeStyle = 'rgba(226,242,255,.92)';
+    webCtx.lineWidth = 2;
+    webCtx.lineCap = 'round';
+    webCtx.shadowColor = 'rgba(125,211,252,.55)';
+    webCtx.shadowBlur = 5;
+    webCtx.beginPath();
+    webCtx.moveTo(a.x, a.y);
+    webCtx.lineTo(hand.x, hand.y);
+    webCtx.stroke();
+    webCtx.strokeStyle = 'rgba(226,242,255,.35)';
+    webCtx.lineWidth = 1;
+    webCtx.beginPath();
+    webCtx.moveTo(a.x - 8, a.y);
+    webCtx.lineTo(hand.x, hand.y + 4);
+    webCtx.moveTo(a.x + 8, a.y);
+    webCtx.lineTo(hand.x, hand.y + 4);
+    webCtx.stroke();
+    webCtx.restore();
+  }
+
   function tick(dt, now){
-    if(state === 'perch' || state === 'belly'){
+    if(state === 'perch' || state === 'lazy' || state === 'dev' || state === 'inspect'){
       if(!snapToAnchor()){ anchorEl = null; state = 'idle'; draw('stand'); stateUntil = now + 600; }
     }
     if(state === 'walk' || state === 'flee'){
@@ -2799,6 +3049,28 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
           if(frameTimer > 150){ frameTimer = 0; walkPhase = !walkPhase; draw(walkPhase ? 'walk1' : 'walk2'); }
         }
       }
+    } else if(state === 'swing'){
+      const p = clamp((now - swingStart) / swingDur, 0, 1);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const rad = lerp(swingR0, swingR1, e);
+      const th = lerp(swingA0, swingA1, e);
+      const cx = swingAnchor.x + Math.sin(th) * rad;
+      const cy = swingAnchor.y + Math.cos(th) * rad;
+      x = cx - W/2; y = cy - H/2;
+      swingRot = th * 38;
+      if(frame !== 'swing') draw('swing');
+      if(p >= 1){ x = swingTo.x; y = swingTo.y; swingRot = 0; arrive(now); }
+    } else if(state === 'hang'){
+      const lean = clamp((mouse.x - (x + W/2)) / Math.max(1, innerWidth), -0.5, 0.5) * 0.10;
+      const sway = Math.sin(now / 620) * 0.10 + lean;
+      const rad = 76;
+      x = hangAnchor.x + Math.sin(sway) * rad - W/2;
+      y = hangAnchor.y + Math.cos(sway) * rad - 8;
+      hangRot = sway * 42;
+      dir = mouse.x < x + W/2 ? -1 : 1;
+      frameTimer += dt;
+      if(frameTimer > 520){ frameTimer = 0; draw(dir < 0 ? 'hang2' : 'hang1'); }
+      if(now >= stateUntil) chooseNext(now);
     } else if(state === 'hop'){
       const p = clamp((now - hopStart) / 520, 0, 1);
       x = lerp(hopFrom.x, tx, p);
@@ -2806,10 +3078,29 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       if(p >= 1){ y = ty; arrive(now); }
     } else if(state === 'trip'){
       if(now >= stateUntil){ draw('stand'); state = 'idle'; stateUntil = now + rnd(1200, 2600); }
-    } else if(state === 'belly'){
+    } else if(state === 'lazy'){
       frameTimer += dt;
-      if(frameTimer > 430){ frameTimer = 0; bellyPhase = !bellyPhase; draw(bellyPhase ? 'belly2' : 'belly1'); }
+      if(frameTimer > 400){ frameTimer = 0; lazyPhase = !lazyPhase; draw(lazyPhase ? 'lazy2' : 'lazy1'); }
       if(now >= stateUntil){ state = 'idle'; anchorEl = null; draw('stand'); stateUntil = now + rnd(2000, 4000); }
+    } else if(state === 'dev'){
+      if(now >= devThinkAt){
+        devThinkingUntil = now + 720;
+        devThinkAt = now + rnd(3400, 5800);
+        draw('think');
+      }
+      if(now >= devThinkingUntil){
+        frameTimer += dt;
+        if(frameTimer > 170){ frameTimer = 0; devPhase = !devPhase; draw(devPhase ? 'dev2' : 'dev1'); }
+      }
+      if(now >= devLineAt){
+        devLineAt = now + rnd(9000, 15000);
+        if(Math.random() < 0.72) say(pickLine(DEV_LINES), {ms:3400, force:true});
+      }
+      if(now >= stateUntil){ state = 'idle'; anchorEl = null; draw('stand'); stateUntil = now + rnd(2500, 5000); }
+    } else if(state === 'inspect'){
+      if(now >= stateUntil){ state = 'idle'; anchorEl = null; draw('stand'); stateUntil = now + rnd(2200, 4200); }
+    } else if(state === 'perch'){
+      if(now >= stateUntil) chooseNext(now);
     } else {
       if(now - lastBlinkAt > rnd(2800, 4200) && frame !== 'blink'){
         lastBlinkAt = now;
@@ -2827,13 +3118,17 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     const dt = Math.min(50, t - lastT); lastT = t;
     if(!enabled || document.hidden) return;
     if(qsOpen){
-      if(state === 'walk' || state === 'flee' || state === 'hop') state = 'idle';
+      if(['walk','flee','hop','swing','hang','dev','inspect'].includes(state)){
+        state = 'idle'; anchorEl = null; targetEl = null; hangRot = 0; swingRot = 0;
+      }
+      if(state === 'perch' || state === 'lazy') snapToAnchor();
+      drawWeb();
       place();
       return;
     }
     tick(dt, t);
+    drawWeb();
   }
-
   /* ---------- mouse awareness ---------- */
   let mouseQueued = false;
   window.addEventListener('mousemove', e => {
@@ -2845,21 +3140,39 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 
   function checkMouse(now){
     if(!enabled || qsOpen || RM || document.hidden) return;
+    const centerX = x + W/2, centerY = y + H/2;
+    const distC = Math.hypot(mouse.x - centerX, mouse.y - centerY);
     const nearBuddy = mouse.x > x - 14 && mouse.x < x + W + 14 && mouse.y > y - 14 && mouse.y < y + H + 14;
-    if(!nearBuddy){ hoverSince = 0; }
-    else if(!hoverSince){ hoverSince = now; }
+    if(!nearBuddy) hoverSince = 0;
+    else if(!hoverSince) hoverSince = now;
 
-    const onPanel = (state === 'perch' || state === 'belly') && anchorEl;
-    if(onPanel && inRect(mouse.x, mouse.y, anchorEl.getBoundingClientRect(), 46)){
-      flee(now, pick(POKE_LINES));
+    const closeToBuddy = distC < 96;
+    if(!closeToBuddy) closeHoverSince = 0;
+    else if(!closeHoverSince) closeHoverSince = now;
+
+    const onPanel = (state === 'perch' || state === 'lazy') && anchorEl;
+    if(onPanel && inRect(mouse.x, mouse.y, anchorEl.getBoundingClientRect(), 42)){
+      if(state === 'lazy'){
+        if(now - lastLazyLineAt > 8000){
+          lastLazyLineAt = now;
+          say(pickLine(LAZY_LINES), {ms:3400, force:true});
+        }
+        if(closeToBuddy && closeHoverSince && now - closeHoverSince > 650){ escapeSwing(now); }
+        return;
+      }
+      escapeSwing(now, pickLine(POKE_LINES));
       return;
     }
     if(state === 'walk' && targetKind === 'perch' && targetEl && inRect(mouse.x, mouse.y, targetEl.getBoundingClientRect(), 34)){
-      flee(now, pick(POKE_LINES));
+      escapeSwing(now, pickLine(POKE_LINES));
+      return;
+    }
+    if(['hang','dev','inspect','lazy','perch'].includes(state) && closeToBuddy && closeHoverSince && now - closeHoverSince > 650){
+      escapeSwing(now);
       return;
     }
     if(nearBuddy && hoverSince && now - hoverSince > 550 && now - lastFleeAt > 4000){
-      flee(now, pick(POKE_LINES));
+      escapeSwing(now, pickLine(POKE_LINES));
     }
   }
 
@@ -2868,10 +3181,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if(!enabled) return;
     draw('startle');
     if(qsOpen){
-      say(pick(POKE_LINES), {sticky:true});
+      say(pickLine(POKE_LINES), {sticky:true});
       setTimeout(() => { if(qsOpen) draw(baseFrame()); }, 650);
     } else {
-      say(pick(POKE_LINES), {sticky:true});
       setQs(true);
     }
   });
@@ -2882,12 +3194,56 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if(e.key === 'Escape' && qsOpen) setQs(false);
   });
 
+  /* ---------- developer mode + project inspection ---------- */
+  function queueDev(){
+    const now = performance.now();
+    if(now - lastDevQueue < 1800) return;
+    lastDevQueue = now;
+    startDev(now);
+  }
+  if(shellInput){
+    shellInput.addEventListener('focus', queueDev);
+    shellInput.addEventListener('input', () => {
+      const now = performance.now();
+      if(state === 'dev'){ stateUntil = now + rnd(8500, 11500); frameTimer = 0; }
+      else queueDev();
+    });
+  }
+  function queueInspectFromEvent(e, throttle){
+    if(!enabled || qsOpen) return;
+    const trigger = e.target && e.target.closest ? e.target.closest('.proj-case') : null;
+    if(!trigger) return;
+    const card = trigger.closest('.proj');
+    if(!card) return;
+    const now = performance.now();
+    if(now - lastInspectAt < throttle) return;
+    lastInspectAt = now;
+    startInspect(card, now);
+  }
+  document.addEventListener('mouseover', e => queueInspectFromEvent(e, 12000));
+  document.addEventListener('focusin', e => queueInspectFromEvent(e, 8000));
+  document.addEventListener('click', e => {
+    const trigger = e.target && e.target.closest ? e.target.closest('[data-case]') : null;
+    if(!trigger) return;
+    setTimeout(() => {
+      if(!enabled || qsOpen) return;
+      const now = performance.now();
+      if(now - lastModalInspectAt < 5000) return;
+      lastModalInspectAt = now;
+      const modalCard = document.querySelector('.modal-card');
+      if(modalCard) startInspect(modalCard, now);
+    }, 80);
+  });
+
   /* ---------- enable / disable ---------- */
   function setEnabled(on, silent){
     enabled = on;
     toggle.checked = on;
     wrap.hidden = !on;
-    try{ localStorage.setItem('buddyEnabled', on ? '1' : '0'); }catch(e){}
+    try{
+      localStorage.setItem('easterEggEnabled', on ? '1' : '0');
+      localStorage.setItem('buddyEnabled', on ? '1' : '0');
+    }catch(e){}
     if(on){
       cancelAnimationFrame(raf);
       const hp = homePoint();
@@ -2897,26 +3253,32 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       draw('wave');
       place();
       setTimeout(() => { if(enabled && !qsOpen) draw(baseFrame()); }, 950);
-      if(!silent) say('أنا رجعت! 👋 دوس عليّا واسألني أي حاجة.', {ms:4200});
+      if(!silent) say('رجعت! 🕸️ دوس عليّا واسألني أي حاجة.', {ms:4200, force:true});
       if(!RM){ lastT = performance.now(); raf = requestAnimationFrame(loop); }
     } else {
       cancelAnimationFrame(raf); raf = 0;
       if(qsOpen) setQs(false);
+      state = 'idle'; anchorEl = null; targetEl = null; pendingHangAnchor = null;
+      hangRot = 0; swingRot = 0;
+      wrap.classList.remove('over-modal');
+      clearWeb();
       hideBubble();
     }
   }
   toggle.addEventListener('change', () => setEnabled(toggle.checked));
 
   window.addEventListener('resize', () => {
+    resizeWeb();
     if(enabled){ clampPos(); if(!snapToAnchor()){ /* keep last spot */ } place(); }
+    else clearWeb();
   });
 
   let stored = null;
-  try{ stored = localStorage.getItem('buddyEnabled'); }catch(e){}
+  try{ stored = localStorage.getItem('easterEggEnabled') ?? localStorage.getItem('buddyEnabled'); }catch(e){}
   setEnabled(stored === null ? true : stored === '1', true);
   if(enabled){
     setTimeout(() => {
-      if(enabled && !qsOpen) say('أهلًا بيك! 👋 أنا الوكيل الصغنان — دوس عليّا واسألني عن الـ CV أو الشهادات أو أي حاجة.', {ms:6000});
+      if(enabled && !qsOpen) say('أهلًا بيك! 👋 أنا سبايدرمان البورتفوليو — دوس عليّا واسألني عن الـ CV أو الشهادات أو أي حاجة.', {ms:6000});
     }, 3400);
   }
 })();
